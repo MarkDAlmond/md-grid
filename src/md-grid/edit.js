@@ -1,38 +1,75 @@
-/**
- * Retrieves the translation of text.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-i18n/
- */
 import { __ } from '@wordpress/i18n';
+import {
+    useBlockProps,
+    InnerBlocks,
+    InspectorControls
+} from '@wordpress/block-editor';
 
-/**
- * React hook that is used to mark the block wrapper element.
- * It provides all the necessary props like the class name.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-block-editor/#useblockprops
- */
-import { useBlockProps } from '@wordpress/block-editor';
+import {
+    PanelBody,
+    RangeControl,
+    TextControl
+} from '@wordpress/components';
 
-/**
- * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
- * Those files can contain any CSS code that gets applied to the editor.
- *
- * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
- */
 import './editor.scss';
 
-/**
- * The edit function describes the structure of your block in the context of the
- * editor. This represents what the editor will render when the block is used.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-edit-save/#edit
- *
- * @return {Element} Element to render.
- */
-export default function Edit() {
-	return (
-		<p { ...useBlockProps() }>
-			{ __( 'Md Grid – hello from the editor!', 'md-grid' ) }
-		</p>
-	);
+export default function Edit({ attributes, setAttributes }) {
+    const { columns, rows, gap } = attributes;
+
+    const blockProps = useBlockProps({
+        className: 'ma-grid-editor',
+        style: {
+            '--cols': columns,
+            '--rows': rows,
+            display: 'grid',
+            gridTemplateColumns: `repeat(${columns}, 1fr)`,
+            gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+            gap
+        }
+    });
+
+    return (
+        <>
+            {/* Inspector sidebar controls */}
+            <InspectorControls>
+                <PanelBody title={__('Grid Settings', 'ma-grid')} initialOpen={true}>
+
+                    <RangeControl
+                        label={__('Columns', 'ma-grid')}
+                        value={columns}
+                        onChange={(val) => setAttributes({ columns: val })}
+                        min={1}
+                        max={24}
+                    />
+
+                    <RangeControl
+                        label={__('Rows', 'ma-grid')}
+                        value={rows}
+                        onChange={(val) => setAttributes({ rows: val })}
+                        min={1}
+                        max={24}
+                    />
+
+                    <TextControl
+                        label={__('Gap', 'ma-grid')}
+                        value={gap}
+                        onChange={(val) => setAttributes({ gap: val })}
+                        help={__('Use CSS units (e.g. 10px, 1rem, 2%)', 'ma-grid')}
+                    />
+
+                </PanelBody>
+            </InspectorControls>
+
+            {/* Grid container */}
+            <div {...blockProps}>
+                <InnerBlocks
+                    allowedBlocks={['create-block/md-grid-item']}
+                    orientation="horizontal"
+                    renderAppender={() => (
+                        <InnerBlocks.ButtonBlockAppender />
+                    )}
+                />
+            </div>
+        </>
+    );
 }

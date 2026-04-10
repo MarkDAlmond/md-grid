@@ -15,10 +15,22 @@ import { useBlockProps } from '@wordpress/block-editor';
  *
  * @return {Element} Element to render.
  */
-export default function save() {
-	return (
-		<p { ...useBlockProps.save() }>
-			{ 'Md Grid – hello from the saved content!' }
-		</p>
-	);
+
+export default function save({ attributes }) {
+    const { columns, rows, gap } = attributes;
+
+    const blockProps = useBlockProps.save({
+        style: {
+            display: 'grid',
+            gridTemplateColumns: `repeat(${columns}, 1fr)`,
+            gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+            gap
+        }
+    });
+
+    return (
+        <div {...blockProps}>
+            <InnerBlocks.Content />
+        </div>
+    );
 }

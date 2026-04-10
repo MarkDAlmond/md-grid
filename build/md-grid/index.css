@@ -6,8 +6,17 @@
  *
  * Replace them with your own styles or remove the file completely.
  */
-.wp-block-create-block-md-grid {
-  border: 1px dotted #f00;
+.ma-grid-editor {
+  position: relative;
+}
+.ma-grid-editor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: calc(100% / var(--cols)) calc(100% / var(--rows));
 }
 
 /*# sourceMappingURL=index.css.map*/

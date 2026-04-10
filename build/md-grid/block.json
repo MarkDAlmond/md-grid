@@ -6,7 +6,7 @@
   "title": "Md Grid",
   "category": "widgets",
   "icon": "smiley",
-  "description": "Example block scaffolded with Create Block tool.",
+  "description": "Grid block",
   "example": {},
   "supports": {
     "html": false
@@ -15,5 +15,27 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "viewScript": "file:./view.js"
+  "viewScript": "file:./view.js",
+  "usesContext": [
+    "ma-grid/columns",
+    "ma-grid/rows"
+  ],
+  "attributes": {
+    "colStart": {
+      "type": "number",
+      "default": 1
+    },
+    "colSpan": {
+      "type": "number",
+      "default": 2
+    },
+    "rowStart": {
+      "type": "number",
+      "default": 1
+    },
+    "rowSpan": {
+      "type": "number",
+      "default": 1
+    }
+  }
 }

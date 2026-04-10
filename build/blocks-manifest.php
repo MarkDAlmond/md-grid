@@ -9,7 +9,7 @@ return array(
 		'title' => 'Md Grid',
 		'category' => 'widgets',
 		'icon' => 'smiley',
-		'description' => 'Example block scaffolded with Create Block tool.',
+		'description' => 'Grid block',
 		'example' => array(
 			
 		),
@@ -20,6 +20,28 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
-		'viewScript' => 'file:./view.js'
+		'viewScript' => 'file:./view.js',
+		'usesContext' => array(
+			'ma-grid/columns',
+			'ma-grid/rows'
+		),
+		'attributes' => array(
+			'colStart' => array(
+				'type' => 'number',
+				'default' => 1
+			),
+			'colSpan' => array(
+				'type' => 'number',
+				'default' => 2
+			),
+			'rowStart' => array(
+				'type' => 'number',
+				'default' => 1
+			),
+			'rowSpan' => array(
+				'type' => 'number',
+				'default' => 1
+			)
+		)
 	)
 );
