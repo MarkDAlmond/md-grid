@@ -279,7 +279,7 @@ module.exports = window["wp"]["i18n"];
   \********************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/md-grid","version":"0.1.0","title":"Md Grid","category":"widgets","icon":"smiley","description":"Grid block","example":{},"supports":{"html":false},"textdomain":"md-grid","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js","usesContext":["ma-grid/columns","ma-grid/rows"],"attributes":{"colStart":{"type":"number","default":1},"colSpan":{"type":"number","default":2},"rowStart":{"type":"number","default":1},"rowSpan":{"type":"number","default":1}}}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"md-grid","version":"0.1.0","title":"Md Grid","category":"widgets","icon":"smiley","description":"Grid block","example":{},"supports":{"html":false},"textdomain":"md-grid","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js","usesContext":["ma-grid/columns","ma-grid/rows"],"attributes":{"colStart":{"type":"number","default":1},"colSpan":{"type":"number","default":2},"rowStart":{"type":"number","default":1},"rowSpan":{"type":"number","default":1}}}');
 
 /***/ }
 

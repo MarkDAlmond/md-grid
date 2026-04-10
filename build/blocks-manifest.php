@@ -4,7 +4,7 @@ return array(
 	'md-grid' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'name' => 'create-block/md-grid',
+		'name' => 'md-grid',
 		'version' => '0.1.0',
 		'title' => 'Md Grid',
 		'category' => 'widgets',
