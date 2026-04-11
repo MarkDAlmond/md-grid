@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "md-grid",
+	"name": "create-block/md-grid",
 	"version": "0.1.0",
 	"title": "Md Grid",
 	"category": "widgets",
@@ -17,13 +17,16 @@
 	"style": "file:./style-index.css",
 	"viewScript": "file:./view.js",
 	"usesContext": [
-		"ma-grid/columns",
-		"ma-grid/rows"
+		"md-grid/columns",
+		"md-grid/rows"
 	],
 	"attributes": {
-		"colStart": { "type": "number", "default": 1 },
-		"colSpan": { "type": "number", "default": 2 },
-		"rowStart": { "type": "number", "default": 1 },
-		"rowSpan": { "type": "number", "default": 1 }
+	  	"columns": { "type": "number", "default": 3 },
+		"rows": { "type": "number", "default": 3 },
+		"gap": { "type": "string", "default": "10px" },
+
+		"gridBackground": { "type": "string", "default": "#111111" },
+		"itemBackground": { "type": "string", "default": "#222222" },
+		"itemTextColor": { "type": "string", "default": "#ffffff" }
 	}
 }

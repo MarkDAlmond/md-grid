@@ -16,26 +16,23 @@ import './editor.scss';
 export default function Edit({ attributes, setAttributes }) {
     const { columns, rows, gap } = attributes;
 
-    const blockProps = useBlockProps({
-        className: 'ma-grid-editor',
-        style: {
-            '--cols': columns,
-            '--rows': rows,
-            display: 'grid',
-            gridTemplateColumns: `repeat(${columns}, 1fr)`,
-            gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
-            gap
-        }
-    });
 
+	const blockProps = useBlockProps({
+		className: 'md-grid-editor',
+	});
+
+    const layoutStyle = {
+  
+    '--gap': gap
+    };
     return (
         <>
-            {/* Inspector sidebar controls */}
+            {/* Sidebar controls */}
             <InspectorControls>
-                <PanelBody title={__('Grid Settings', 'ma-grid')} initialOpen={true}>
+                <PanelBody title={__('Grid Settings', 'md-grid')}>
 
                     <RangeControl
-                        label={__('Columns', 'ma-grid')}
+                        label={__('Columns', 'md-grid')}
                         value={columns}
                         onChange={(val) => setAttributes({ columns: val })}
                         min={1}
@@ -43,7 +40,7 @@ export default function Edit({ attributes, setAttributes }) {
                     />
 
                     <RangeControl
-                        label={__('Rows', 'ma-grid')}
+                        label={__('Rows', 'md-grid')}
                         value={rows}
                         onChange={(val) => setAttributes({ rows: val })}
                         min={1}
@@ -51,24 +48,23 @@ export default function Edit({ attributes, setAttributes }) {
                     />
 
                     <TextControl
-                        label={__('Gap', 'ma-grid')}
+                        label={__('Gap', 'md-grid')}
                         value={gap}
                         onChange={(val) => setAttributes({ gap: val })}
-                        help={__('Use CSS units (e.g. 10px, 1rem, 2%)', 'ma-grid')}
+                        help={__('e.g. 10px, 1rem')}
                     />
 
                 </PanelBody>
             </InspectorControls>
 
-            {/* Grid container */}
+            {/* GRID */}
             <div {...blockProps}>
-                <InnerBlocks
-                    allowedBlocks={['create-block/md-grid-item']}
-                    orientation="horizontal"
-                    renderAppender={() => (
-                        <InnerBlocks.ButtonBlockAppender />
-                    )}
-                />
+                 <div style={layoutStyle}>
+                    <InnerBlocks
+                        allowedBlocks={['create-block/md-grid-item']}
+                        renderAppender={InnerBlocks.ButtonBlockAppender}
+                    />
+                </div>
             </div>
         </>
     );

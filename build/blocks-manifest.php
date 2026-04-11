@@ -4,7 +4,7 @@ return array(
 	'md-grid' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'name' => 'md-grid',
+		'name' => 'create-block/md-grid',
 		'version' => '0.1.0',
 		'title' => 'Md Grid',
 		'category' => 'widgets',
@@ -22,25 +22,33 @@ return array(
 		'style' => 'file:./style-index.css',
 		'viewScript' => 'file:./view.js',
 		'usesContext' => array(
-			'ma-grid/columns',
-			'ma-grid/rows'
+			'md-grid/columns',
+			'md-grid/rows'
 		),
 		'attributes' => array(
-			'colStart' => array(
+			'columns' => array(
 				'type' => 'number',
-				'default' => 1
+				'default' => 3
 			),
-			'colSpan' => array(
+			'rows' => array(
 				'type' => 'number',
-				'default' => 2
+				'default' => 3
 			),
-			'rowStart' => array(
-				'type' => 'number',
-				'default' => 1
+			'gap' => array(
+				'type' => 'string',
+				'default' => '10px'
 			),
-			'rowSpan' => array(
-				'type' => 'number',
-				'default' => 1
+			'gridBackground' => array(
+				'type' => 'string',
+				'default' => '#111111'
+			),
+			'itemBackground' => array(
+				'type' => 'string',
+				'default' => '#222222'
+			),
+			'itemTextColor' => array(
+				'type' => 'string',
+				'default' => '#ffffff'
 			)
 		)
 	)
