@@ -18,7 +18,7 @@ export default function Edit({ attributes, setAttributes }) {
 
 
 	const blockProps = useBlockProps({
-		className: 'md-grid-editor',
+		className: 'md-grid',
 	});
 
     const layoutStyle = {

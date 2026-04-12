@@ -4,6 +4,7 @@ export default function save({ attributes }) {
     const { columns, rows, gap } = attributes;
 
     const blockProps = useBlockProps.save({
+        className: 'md-grid',
         style: {
             display: 'grid',
             gridTemplateColumns: `repeat(${columns}, 1fr)`,

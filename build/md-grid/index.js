@@ -36,7 +36,7 @@ function Edit({
     gap
   } = attributes;
   const blockProps = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useBlockProps)({
-    className: 'md-grid-editor'
+    className: 'md-grid'
   });
   const layoutStyle = {
     '--gap': gap
@@ -164,6 +164,7 @@ function save({
     gap
   } = attributes;
   const blockProps = _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.useBlockProps.save({
+    className: 'md-grid',
     style: {
       display: 'grid',
       gridTemplateColumns: `repeat(${columns}, 1fr)`,

@@ -8,7 +8,7 @@
   gap: var(--gap);
 }
 
-.wp-block-create-block-md-grid .block-editor-block-list__layout .wp-block-columns {
+.wp-block-create-block-md-grid .block-editor-block-list__layout .is-layout-flex {
   display: flex;
 }
 
